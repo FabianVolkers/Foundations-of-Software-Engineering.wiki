@@ -2,6 +2,7 @@
 2. [Getting Started](Getting-Started)
    1. [The Terminal](Terminal)
    2. [Version Control](Version-Control)
+   3. [Helping Yourself](Helping-Yourself)
 3. [~~Setting up your project~~]()
 4. [Google Cloud Platform](Google-Cloud-Platform)
 5. [~~Python Basics~~](Python)

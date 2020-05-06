@@ -1,6 +1,13 @@
 When deploying a Python app (build using e.g. Flask), following these steps should get you most of the way there. Most of this information is taken from this [medium article](https://medium.com/faun/deploy-flask-app-with-nginx-using-gunicorn-7fda4f50066a), I did however add steps that were missing and caused people to run into problems.
 
-#### Preparing the virtual machine
+## Contents <!-- omit in TOC -->
+- [Preparing the virtual machine](#preparing-the-virtual-machine)
+- [Configuring your virtual environment](#configuring-your-virtual-environment)
+- [Gunicorn](#gunicorn)
+- [systemd](#systemd)
+- [Nginx](#nginx)
+
+## Preparing the virtual machine
 1. Ensure your server has all the required python tools 
    ```bash
    sudo apt-get update
@@ -13,22 +20,17 @@ When deploying a Python app (build using e.g. Flask), following these steps shou
 
 Now that our virtual machine has the latest packages required for hosting our app. We can start deploying the code we wrote.
 
-#### Cloning from GitHub
-1. Clone your GitHub repository to your server and move it to the `/var/www` directory. Then change into the cloned folder (replace the url with your repository url):
-   ```bash
-   git clone https://github.com/FabianVolkers/Foundations-of-Software-Engineering.git foundations
-   sudo mv foundations /var/www
-   cd /var/www/foundations
-   ```
+## Configuring your virtual environment
 
-2. Because we cannot clone our virtual environment with its installed python packages directly, we will need to create and activate a new virtual environment using 
+1. Because we cannot clone our virtual environment with its installed python packages directly, we will need to create and activate a new virtual environment using 
    ```bash
+   cd /var/www/foundations
    python3 -m venv venv
    source venv/bin/activate
    ```
-3. Now we use our previously generated `requirements.txt` file to install all the dependencies needed for our python app to run. Simply run `pip install -r requirements.txt`. If this command returns an error, have a look at the [issues page](https://github.com/FabianVolkers/Foundations-of-Software-Engineering/issues?q=is%3Aissue+label%3APython) to see if you can find a solution there.
+2. Now we use our previously generated `requirements.txt` file to install all the dependencies needed for our python app to run. Simply run `pip install -r requirements.txt`. If this command returns an error, have a look at the [issues page](https://github.com/FabianVolkers/Foundations-of-Software-Engineering/issues?q=is%3Aissue+label%3APython) to see if you can find a solution there.
    
-#### Gunicorn
+## Gunicorn
 1. In addition to your requirements, we will install gunicorn to act as our WSGI Server (Web Server Gateway Interface). run `pip install gunicorn` to do so.
 2. In your top level directory (where your venv folder resides) create a new file called `wsgi.py`. This file will be the entrypoint for your application and tell Gunicorn what to do. The contents of this file should look something like this (assuming your main python file is `app.py`)
    ```python
@@ -39,7 +41,7 @@ Now that our virtual machine has the latest packages required for hosting our ap
    ```
 3. To test your Gunicorn configuration, run `gunicorn --bind 0.0.0.0:5000 wsgi:app`. And visit http://localhost:5000. If you are working on a webserver without access to a browser you can use the curl command in a new terminal session to see if everything is up and running: `curl localhost:5000`. You should see your html being printed to stdout.
 
-#### systemd
+## systemd
 In order for your app to run whenever the server boots, you have to create a systemd unit file to turn your app into a service. 
 1. Create a unit file within the `/etc/systemd/system` directory by running 
    ```bash
@@ -98,7 +100,7 @@ In order for your app to run whenever the server boots, you have to create a sys
     |____ app.sock
     ```
 
-#### Nginx
+## Nginx
 The final step in getting your Python app live is configuring nginx to listen to web traffic and respond with your app. For more detailed Nginx documentation, look at this repo's [Nginx page](Nginx.md) or go straight to the [official Nginx documentation](https://nginx.org/en/docs/).
 
 1. Check out the default Nginx configuration located in `/etc/nginx`. The two directories relevant for us at the moment are `/etc/nginx/sites-available`, which holds all the configured sites, and `/etc/nginx/sites-enabled` which contains links to the active sites in the `sites-available` directory. This enables us to disable certain configurations without having to delete the whole configuration file.
@@ -139,38 +141,5 @@ The final step in getting your Python app live is configuring nginx to listen to
    sudo systemctl restart nginx
    ```
    
-#### Firewall
-In order to enable access to our virtual machine from the internet, we have to set up and configure a firewall to allow http(s) traffic to nginx but not allow anything that would put our server at risk. For this we will be using a piece of software called uncomplicated firewall(ufw).
-1. Check if ufw is installed by running 
-   ```
-   sudo ufw status
-   ```
-   If you get the response `Status: inactive`, proceed to step 2, otherwise install the firewall:
-   ```
-   sudo apt-get install ufw
-   ```
-2. To enable traffic to nginx on ports 80 (http) and 443 (https) run 
-   ```bash
-   sudo ufw allow 'Nginx Full'
-   ```
-   In order for our server to remain accessible through your terminal via ssh, it is vital that we tell ufw about this: 
-   ```bash
-   sudo ufw allow ssh
-   ```
-3. All that remains is running enabling the firewall with our new rules. Type 'y' and hit enter upon seeing prompt below.
-   ```bash
-   sudo ufw enable
-   Command may disrupt existing ssh connections. Proceed with operation (y|n)?
-   ```
-4. Verify everything worked by running `sudo ufw status` again. You should see output similar to this:
-   ```bash
-    Status: active
-    To                         Action      From
-    --                         ------      ----
-    22/tcp                     ALLOW       Anywhere                  
-    Nginx Full                 ALLOW       Anywhere                  
-    22/tcp (v6)                ALLOW       Anywhere (v6)             
-    Nginx Full (v6)            ALLOW       Anywhere (v6)  
-   ```
-5. You should now be able to enter your virtual machines public ip address in a browser and see your app running live
+Finish deploying your app by continuing on the [main deployment page](1-0-Deployment.md).
   

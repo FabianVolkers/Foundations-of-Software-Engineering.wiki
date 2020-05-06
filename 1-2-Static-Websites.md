@@ -1,10 +1,15 @@
 Hosting static files (HTML/CSS/JavaScript) requires significantly less configuration than the method above. It is often used in conjunction with the previous method for hosting static CSS files alongside your dynamic content.
 
-If you want to deploy a fully static website follow the instructions in [step 1](#fully-static-websites), if you want to set up a `/static` route alongside your dynamic application, follow [step 2](#static-route-alongside-dynamic-application).
+If you want to deploy a fully static website follow these instructions, if you want to set up a `/static` route alongside your dynamic application, follow the instructions provided on the [Flask page](1-1-Flask-and-Gunicorn.md).
 
 For more detailed Nginx documentation, look at this repo's [Nginx page](Nginx.md) or go straight to the [official Nginx documentation](https://nginx.org/en/docs/).
 
-#### Preparing the virtual machine
+## Contents <!-- omit in TOC -->
+- [Preparing the virtual machine](#preparing-the-virtual-machine)
+- [Preparing your files](#preparing-your-files)
+- [Nginx](#nginx)
+
+## Preparing the virtual machine
 
 We need to install a webserver on our virtual machine. We'll be using Nginx.
 ```bash
@@ -13,19 +18,14 @@ sudo apt-get install nginx
 
 Now that Nginx is installed. We can start deploying the code we wrote.
 
-#### Cloning from GitHub
-1. Clone your GitHub repository to your server and move it to the `/var/www` directory. Then change into the cloned folder (replace the url with your repository url):
-    ```bash
-    git clone https://github.com/FabianVolkers/Foundations-of-Software-Engineering.git foundations
-    sudo mv foundations /var/www
-    cd /var/www/foundations
-    ```
-2. Change the permissions on your files so nginx will be able to access them.
+## Preparing your files
+
+1. Change the permissions on your files so nginx will be able to access them.
     ```bash
     sudo chmod -R 755 /var/www/foundations
     ```
     
-#### Nginx
+## Nginx
 
 1. Check out the default Nginx configuration located in `/etc/nginx`. The two directories relevant for us at the moment are `/etc/nginx/sites-available`, which holds all the configured sites, and `/etc/nginx/sites-enabled` which contains links to the active sites in the `sites-available` directory. This enables us to disable certain configurations without having to delete the whole configuration file.
 2. We want to create a new configuration file for our app. To do this excecute the following

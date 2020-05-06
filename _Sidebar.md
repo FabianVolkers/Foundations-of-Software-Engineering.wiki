@@ -1,4 +1,10 @@
 1. [Home](Home.md)
-2. [Deployment](Deployment.md)
+2. [Setting up your project]()
+3. [Version Control](Version-Control.md)
+4. [The Terminal](Terminal.md)
+5. [Google Cloud Platform](Google-Cloud-Platform.md)
+6. [Deployment](Deployment.md)
    1. [Flask and Gunicorn](Flask-and-Gunicorn.md)
    2. [Static Webpages](Static-Websites.md)
+7. 
+8. [Nginx](Nginx.md)

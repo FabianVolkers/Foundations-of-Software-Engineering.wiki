@@ -1,7 +1,11 @@
 It's good to become familiar with the terminal and its commands sooner rather than later, as this will be the only way for you to interact with any webservers you need to set up and configure.
 
+All the examples below are very simple use cases od these commands to get you started. To get more information you can always run `command_name --help` to show all the options right there in the terminal.
+
 ## Contents <!-- omit in TOC -->
 - [Dealing with files](#dealing-with-files)
+- [sudo](#sudo)
+- [Connectivity](#connectivity)
 
 ## Dealing with files
 
@@ -30,5 +34,21 @@ rm /path/to/file
 
 # Removing non empty folders
 rm -R /path/to/folder
+
+```
+
+## sudo
+`sudo` is a very powerful command, it stands for `superuser do` and when put before any command, makes it so the command is not executed by your regular user, but rather by a superuser or root. Think of it as "run as administrator" on windows. You often need this when setting up a webserver because you need to go into configuration and settings. However, it is very important to only use sudo when it is really needed, because you can break a lot, and I really mean a lot, when using it in error. When using sudo to create files, these files are owned by root and this can cause issues later on when tryingn to access these files with a different user or program. There are ways to fix most of the things caused by using sudo mistakenly but there is no need to create more work for yourself.
+
+## Connectivity
+```bash
+# Checking if a machine is reachable through the internet
+ping 192.168.178.1
+
+# Checking for open ports on a machine
+nmap 192.168.178.1
+
+# Performing a simple get request on an ip address or url
+curl 192.168.178.1
 
 ```

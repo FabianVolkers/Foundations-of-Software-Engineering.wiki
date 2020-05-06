@@ -21,7 +21,7 @@ In order to deploy your app to a webserver, you need to make sure the following 
 The right way to deploy your app will depend a bit on the technologies you are using in your project. 
 
 ### Python App
-When deploying a Python app (build using e.g. Flask), following these steps should get you most of the way there. Alternatively you can look at this [medium article](https://medium.com/faun/deploy-flask-app-with-nginx-using-gunicorn-7fda4f50066a) for more information.
+When deploying a Python app (build using e.g. Flask), following these steps should get you most of the way there. Most of this information is taken from this [medium article](https://medium.com/faun/deploy-flask-app-with-nginx-using-gunicorn-7fda4f50066a), I did however add steps that were missing and caused people to run into problems.
 
 #### Preparing the virtual machine
 1. Ensure your server has all the required python tools 
@@ -91,7 +91,7 @@ In order for your app to run whenever the server boots, you have to create a sys
 
     Group=www-data
 
-    # We'll then map out the working directory and set the PATH environmental variable so that the init system knows where our the executables for the process are located (within our virtual environment).
+    # We'll then map out the working directory and set the PATH environment variable so that the init system knows where our the executables for the process are located (within our virtual environment).
 
     WorkingDirectory=/home/fabian_volkers/foundations/src
     Environment="PATH=/home/fabian_volkers/foundations/src/venv/bin"
@@ -156,14 +156,32 @@ The final step in getting your Python app live is configuring nginx to listen to
     nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
     nginx: configuration file /etc/nginx/nginx.conf test is successful
     ```
-7. We can now restart nginx to load our newly added configuration by running `sudo systemctl restart nginx`
+7. We can now restart nginx to load our newly added configuration by running
+   ```bash
+   sudo systemctl restart nginx
+   ```
    
 #### Firewall
 In order to enable access to our virtual machine from the internet, we have to set up and configure a firewall to allow http(s) traffic to nginx but not allow anything that would put our server at risk. For this we will be using a piece of software called uncomplicated firewall(ufw).
-1. Check if ufw is installed by running `sudo ufw status`. If you get the response `Status: inactive`, proceed to step 2, otherwise run `sudo apt-get install ufw` to install the firewall.
-2. To enable traffic to nginx on ports 80 (http) and 443 (https) run `sudo ufw allow 'Nginx Full'`. In order for our server to remain accessible through your terminal via ssh, it is vital that we tell ufw about this: `sudo ufw allow ssh`.
-3. All that remains is running `sudo ufw enable` to enable the firewall with our new rules. Type 'y' and hit enter upon seeing this response 
+1. Check if ufw is installed by running 
+   ```
+   sudo ufw status
+   ```
+   If you get the response `Status: inactive`, proceed to step 2, otherwise install the firewall:
+   ```
+   sudo apt-get install ufw
+   ```
+2. To enable traffic to nginx on ports 80 (http) and 443 (https) run 
    ```bash
+   sudo ufw allow 'Nginx Full'
+   ```
+   In order for our server to remain accessible through your terminal via ssh, it is vital that we tell ufw about this: 
+   ```bash
+   sudo ufw allow ssh
+   ```
+3. All that remains is running enabling the firewall with our new rules. Type 'y' and hit enter upon seeing prompt below.
+   ```bash
+   sudo ufw enable
    Command may disrupt existing ssh connections. Proceed with operation (y|n)?
    ```
 4. Verify everything worked by running `sudo ufw status` again. You should see output similar to this:
@@ -176,5 +194,6 @@ In order to enable access to our virtual machine from the internet, we have to s
     22/tcp (v6)                ALLOW       Anywhere (v6)             
     Nginx Full (v6)            ALLOW       Anywhere (v6)  
    ```
-
+5. You should now be able to enter your virtual machines public ip address in a browser and see your app running live
+   
 ### Static files

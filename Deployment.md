@@ -37,9 +37,9 @@ Now that our virtual machine has the latest packages required for hosting our ap
 #### Cloning from GitHub
 1. Clone your GitHub repository to your server and move it to the `/var/www` directory. Then change into the cloned folder (replace the url with your repository url):
    ```bash
-   git clone https://github.com/FabianVolkers/Foundations-of-Software-Engineering.git
-   sudo mv Foundations-of-Software-Engineering /var/www
-   cd /var/www/Foundations-of-Software-Engineering
+   git clone https://github.com/FabianVolkers/Foundations-of-Software-Engineering.git foundations
+   sudo mv foundations /var/www
+   cd /var/www/foundations
    ```
 
 2. Because we cannot clone our virtual environment with its installed python packages directly, we will need to create and activate a new virtual environment using 
@@ -92,12 +92,12 @@ In order for your app to run whenever the server boots, you have to create a sys
 
     # We'll then map out the working directory and set the PATH environment variable so that the init system knows where our the executables for the process are located (within our virtual environment).
 
-    WorkingDirectory=/home/fabian_volkers/foundations/src
-    Environment="PATH=/home/fabian_volkers/foundations/src/venv/bin"
+    WorkingDirectory=/var/www/foundations/src
+    Environment="PATH=/var/www/foundations/src/venv/bin"
 
     # We'll then specify the commanded to start the service
 
-    ExecStart=home/fabian_volkers/foundations/src/venv/bin/gunicorn --workers 3 --bind unix:app.sock -m 007 wsgi:app
+    ExecStart=/var/www/foundations/src/venv/bin/gunicorn --workers 3 --bind unix:app.sock -m 007 wsgi:app
 
     # This will tell systemd what to link this service to if we enable it to start at boot. We want this service to start when the regular multi-user system is up and running:
 
@@ -142,7 +142,7 @@ The final step in getting your Python app live is configuring nginx to listen to
 
         location / {
             include proxy_params;
-            proxy_pass http://unix:/home/fabian_volkers/foundations/src/app.sock;
+            proxy_pass http://unix:/var/www/foundations/src/app.sock;
         }
     }   
    ```

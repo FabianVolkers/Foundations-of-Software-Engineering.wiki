@@ -49,7 +49,7 @@ pwd
 
 # Liting the content of the current working directory
 ls
-# listing the content of any directoryls /path/to/directory
+# listing the content of any directory
 ls path/to/directory
 
 # Copying directories
@@ -60,7 +60,7 @@ mv /path/to/folder /path/to/destinaton
 
 
 ## sudo
-`sudo` is a very powerful command, it stands for `superuser do` and when put before any command, makes it so the command is not executed by your regular user, but rather by a superuser or root. Think of it as "run as administrator" on windows. You often need this when setting up a webserver because you need to go into configuration and settings. However, it is very important to only use sudo when it is really needed, because you can break a lot, and I really mean a lot, when using it in error. When using sudo to create files, these files are owned by root and this can cause issues later on when tryingn to access these files with a different user or program. There are ways to fix most of the things caused by using sudo mistakenly but there is no need to create more work for yourself.
+`sudo` is a very powerful command, it stands for `superuser do` and when put before any command, makes it so the command is not executed by your regular user, but rather by a superuser or root. Think of it as "run as administrator" on windows or "enter your password to allow this" on mac. You often need this when setting up a webserver because you need to go into configuration and settings. However, it is very important to only use sudo when it is really needed, because you can break a lot, and I really mean a lot, when using it in error. When using sudo to create files, these files are owned by root and this can cause issues later on when tryingn to access these files with a different user or program. There are ways to fix most of the things caused by using sudo mistakenly but there is no need to create more work for yourself.
 
 ## Connectivity
 ```bash

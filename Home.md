@@ -16,5 +16,5 @@ Adam has designed this course to have one big challenge for every week of class.
 ### Google Cloud Platform
 [wiki page](Google-Cloud-Platform.md)
 ### Deployment
-For help and instructions deploying your application to a virtual machine, check out this [wiki page](Deployment.md)
+For help and instructions deploying your application to a virtual machine, check out this [wiki page](./Deployment)
 

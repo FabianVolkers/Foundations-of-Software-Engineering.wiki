@@ -66,7 +66,7 @@ In order for your app to run whenever the server boots, you have to create a sys
    ```bash
    sudo nano /etc/systemd/system/app.service
    ```
-    your unit file should look very similar to this, replacing the username and paths with your own.
+    your unit file should look very similar to this, replacing the username and paths at `User`, `WorkingDirectory`, `Environment`, and `ExecStart` with your own.
     ```
     [Unit]
 

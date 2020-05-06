@@ -23,10 +23,10 @@ The right way to deploy your app will depend a bit on the technologies you are u
 
 ## Technologies
 ### Flask
-Detailed information on how to deploy a Flask app with Gunicorn and Nginx can be found [here](1-1-Flask-and-Gunicorn.md).
+Detailed information on how to deploy a Flask app with Gunicorn and Nginx can be found [here](Flask-and-Gunicorn.md).
 
 ### Static Website
-Detailed information on how to deploy a static website using Nginx can be found [here](1-2-Static-Websites.md).
+Detailed information on how to deploy a static website using Nginx can be found [here](Static-Websites.md).
 
 ## Firewall
 In order to enable access to our virtual machine from the internet, we have to set up and configure a firewall to allow http(s) traffic to nginx but not allow anything that would put our server at risk. For this we will be using a piece of software called uncomplicated firewall(ufw).

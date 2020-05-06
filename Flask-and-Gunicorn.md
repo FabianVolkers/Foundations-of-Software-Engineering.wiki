@@ -141,5 +141,5 @@ The final step in getting your Python app live is configuring nginx to listen to
    sudo systemctl restart nginx
    ```
    
-Finish deploying your app by continuing on the [main deployment page](1-0-Deployment.md).
+Finish deploying your app by continuing on the [main deployment page](Deployment.md).
   

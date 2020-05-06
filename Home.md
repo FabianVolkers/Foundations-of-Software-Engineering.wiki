@@ -7,6 +7,7 @@ This repository is aimed at students from CODE University of Applied Sciences ta
 - [Examples](#examples)
 
 ## Challenges
+Adam has designed this course to have one big challenge for every week of class. Solutions to these challenges can be found im this GitHub repository under [code](../)
 
 ## Examples
 

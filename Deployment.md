@@ -1,5 +1,3 @@
-# Deployment <!-- omit in TOC -->
-
 ## Contents <!-- omit in TOC -->
 - [Python App](#python-app)
   - [Preparing the virtual machine](#preparing-the-virtual-machine)

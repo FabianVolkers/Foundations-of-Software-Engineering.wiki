@@ -1,13 +1,14 @@
 ## Contents <!-- omit in TOC -->
-- [Python App](#python-app)
-  - [Preparing the virtual machine](#preparing-the-virtual-machine)
+- [Technologies](#technologies)
+  - [Flask](#flask)
+  - [Static Website](#static-website)
   - [Cloning from GitHub](#cloning-from-github)
   - [Gunicorn](#gunicorn)
   - [systemd](#systemd)
   - [Nginx](#nginx)
   - [Firewall](#firewall)
 - [Static Websites (HTML/CSS/JavaScript)](#static-websites-htmlcssjavascript)
-  - [Preparing the virtual machine](#preparing-the-virtual-machine-1)
+  - [Preparing the virtual machine](#preparing-the-virtual-machine)
   - [Cloning from GitHub](#cloning-from-github-1)
   - [Nginx](#nginx-1)
 - [HTTPS](#https)
@@ -17,34 +18,26 @@ In order to deploy your app to a webserver, you need to make sure the following 
 
 1. Make sure the latest version you want to deploy is pushed to GitHub (or any other version control collaboration tool).
 2. Make sure your webserver is running Ubuntu with at least LTS 16.04, preferably LTS 18.04.
-3. When using python, have a requirements.txt file generated on your development machien by running `pip freeze > requirements.txt`. Push the requirements file to GitHub alongside your code
+3. When using python, have a requirements.txt file generated on your development machien by running `pip freeze > requirements.txt`. Push the requirements file to GitHub alongside your code.
+4. Clone your GitHub repository to your server and move it to the `/var/www` directory. Then change into the cloned folder (replace the url with your repository url):
+   ```bash
+   git clone https://github.com/FabianVolkers/Foundations-of-Software-Engineering.git foundations
+   sudo mv foundations /var/www
+   ```
 
 ## Instructions <!-- omit in TOC -->
-The right way to deploy your app will depend a bit on the technologies you are using in your project. 
+The right way to deploy your app will depend a bit on the technologies you are using in your project. Each of the technologies have their own pages in this wiki linked below.
 
-### Python App
-When deploying a Python app (build using e.g. Flask), following these steps should get you most of the way there. Most of this information is taken from this [medium article](https://medium.com/faun/deploy-flask-app-with-nginx-using-gunicorn-7fda4f50066a), I did however add steps that were missing and caused people to run into problems.
+### Technologies
+#### Flask
+Detailed information on how to deploy a Flask app with Gunicorn and Nginx can be found [here](1-1-Flask-and-Gunicorn.md).
 
-#### Preparing the virtual machine
-1. Ensure your server has all the required python tools 
-   ```bash
-   sudo apt-get update
-   sudo apt-get install python3-pip python3-dev
-   ```
-2. We also need to install a webserver on our virtual machine. We'll be using Nginx.
-   ```bash
-   sudo apt-get install nginx
-   ```
+#### Static Website
+
 
 Now that our virtual machine has the latest packages required for hosting our app. We can start deploying the code we wrote.
 
 #### Cloning from GitHub
-1. Clone your GitHub repository to your server and move it to the `/var/www` directory. Then change into the cloned folder (replace the url with your repository url):
-   ```bash
-   git clone https://github.com/FabianVolkers/Foundations-of-Software-Engineering.git foundations
-   sudo mv foundations /var/www
-   cd /var/www/foundations
-   ```
 
 2. Because we cannot clone our virtual environment with its installed python packages directly, we will need to create and activate a new virtual environment using 
    ```bash

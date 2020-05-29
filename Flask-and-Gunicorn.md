@@ -140,6 +140,29 @@ The final step in getting your Python app live is configuring nginx to listen to
    ```bash
    sudo systemctl restart nginx
    ```
-   
+
+8. The last thing that's missinng is the configuration for our static files. For this we simply need to add the following location to our nginx configuration:
+   ```Nginx
+   location /static {
+      alias /var/www/foundations/static;
+   }
+   ```
+
+   The final nginx config should look something like this now:
+   ```Nginx
+   server {
+      listen 80;
+      server_name www.example.com example.com 89.45.12.123;
+
+      location / {
+         include proxy_params;
+         proxy_pass http://unix:/var/www/foundations/src/app.sock;
+      }
+      location /static {
+         alias /var/www/foundations/static;
+      }
+   }     
+   ```
+     
 Finish deploying your app by continuing on the [main deployment page](Deployment.md).
   

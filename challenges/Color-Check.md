@@ -11,4 +11,4 @@ To do this, we suggest the following:
 
 1. The bonus is to actually use that color in some CSS in the website itself. 
 
-A [reference solution](../../challenges/ch-02-colour-check/) to this problem can be found in the solutions repository.
+A [reference solution](../challenges/ch-02-colour-check/) to this problem can be found in the solutions repository.

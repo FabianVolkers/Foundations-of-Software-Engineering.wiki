@@ -14,4 +14,4 @@ To do this, we suggest the following:
    - add a new restaurant to your restaurants.txt file 
    - restart the webserver, and navigate to your page in the browser. Did the new restaurant appear?
 
-A [reference solution](../tree/master/challenges/ch-03-restaurants-textfile/) to this problem can be found in the solutions repository.
+A [reference solution](../tree/master/challenges/W3C3-restaurants-textfile/) to this problem can be found in the solutions repository.

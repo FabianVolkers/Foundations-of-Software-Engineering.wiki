@@ -3,6 +3,20 @@
 This is a bunch of explanations of challenges. It'll be fun, trust us. 
 
 ### Table of Contents
+#### Week 1
+- [Eliza]()
+
+#### Week 2
 - [Color Check](./Color-Check)
+
+#### Week 3
 - [Restaurants Textfile](./Restaurants-Textfile)
+
+#### Week 4
 - [Restaurants Database](./Restaurants-Database)
+
+#### Week 5
+- [Tic-Tac-Toe]()
+- [Restaurants Full-Stack]()
+
+#### Week 6

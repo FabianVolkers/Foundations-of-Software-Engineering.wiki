@@ -10,7 +10,7 @@ This is a bunch of explanations of challenges. It'll be fun, trust us.
 - [Color Check](./Color-Check)
 
 #### Week 3
-- [Restaurants Textfile](./Restaurants-Textfile)
+- [Restaurants Text File](./Restaurants-Textfile)
 
 #### Week 4
 - [Restaurants Database](./Restaurants-Database)

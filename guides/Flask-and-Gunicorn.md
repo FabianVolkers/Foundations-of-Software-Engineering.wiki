@@ -11,7 +11,7 @@ When deploying a Python app (build using e.g. Flask), following these steps shou
 1. Ensure your server has all the required python tools 
    ```bash
    sudo apt-get update
-   sudo apt-get install python3-pip python3-dev
+   sudo apt-get install python3-pip python3-dev python3-venv
    ```
 2. We also need to install a webserver on our virtual machine. We'll be using Nginx.
    ```bash
